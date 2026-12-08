@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ek Khat - Izhar</title>
+  <meta name="description" content="Ek Khat - Izhar: A poetic starry-night love letter and memory gallery." />
+
+  <!-- Google Fonts: Romantic Serif, Handwritten Ink, & Neo-Retro Pixel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Confetti / Party Popper Burst Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Quick-Navigation Pill -->
+  <nav class="quick-nav" aria-label="Page navigation">
+    <button
+      type="button"
+      class="quick-nav__btn"
+      data-target="page-letter"
+      aria-current="location"
+    >
+      <span class="quick-nav__dot" aria-hidden="true"></span>
+      <span>Ek Khat</span>
+    </button>
+    <button
+      type="button"
+      class="quick-nav__btn"
+      data-target="page-memories"
+    >
+      <span class="quick-nav__dot" aria-hidden="true"></span>
+      <span>Hamari Yaadein</span>
+    </button>
+  </nav>
+
+  <!-- Main 2-Page Scroll-Snap Container -->
+  <main id="mainScroller" class="scroll-container" tabindex="0" aria-label="Ek Khat - Izhar">
+    <!-- =========================================================
+         PAGE 1: INTERACTIVE ENVELOPE & LOVE LETTER
+         ========================================================= -->
+    <section
+      id="page-letter"
+      class="page page--letter"
+      data-page="letter"
+      aria-labelledby="mainTitle"
+      tabindex="-1"
+    >
+      <!-- Scoped Golden Bokeh / Floating Dust Canvas (Page 1 Only) -->
+      <canvas id="bokehCanvas" class="bokeh-canvas" aria-hidden="true"></canvas>
+
+      <header class="letter-header">
+        <p class="letter-eyebrow">Under the quiet night sky</p>
+        <h1 id="mainTitle" class="main-title">Ek Khat - Izhar</h1>
+      </header>
+
+      <div class="envelope-stage">
+        <!-- Interactive Vintage Envelope -->
+        <button
+          type="button"
+          id="envelopeTrigger"
+          class="envelope"
+          aria-expanded="false"
+          aria-controls="letterPaper"
+          aria-label="A Message For You — click to open the letter"
+        >
+          <span class="envelope__glow" aria-hidden="true"></span>
+          <span class="envelope__back" aria-hidden="true"></span>
+          <span class="envelope__letter-peek" aria-hidden="true"></span>
+          <span class="envelope__pocket" aria-hidden="true"></span>
+          <span class="envelope__flap" aria-hidden="true"></span>
+          <span class="envelope__seal" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <path d="M16 27.2s-9.6-6.2-12.1-11.5C2 11.7 4.4 7 8.8 7c2.6 0 4.8 1.5 7.2 4.1C18.4 8.5 20.6 7 23.2 7c4.4 0 6.8 4.7 4.9 8.7C25.6 21 16 27.2 16 27.2z"/>
+            </svg>
+          </span>
+          <span class="envelope__label">A Message For You</span>
+          <span class="envelope__hint">Tap to open</span>
+        </button>
+
+        <!-- Unfolded Vintage Crumpled Old-Paper Letter -->
+        <article
+          id="letterPaper"
+          class="letter-paper"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+          <div class="letter-paper__scrim" aria-hidden="true"></div>
+          <div class="letter-paper__inner">
+            <div class="letter-paper__ornament" aria-hidden="true">✦ ✦ ✦</div>
+
+            <div class="letter-body">
+              <p class="letter-para" style="--para-delay: 0.15s">
+                Kuch baatein dil mein reh jaati hain, aur kuch lafzon mein utar aati hain...
+              </p>
+              <p class="letter-para" style="--para-delay: 0.35s">
+                To the one who quietly became my favorite thought, my sukoon, and the best part of every single day. Sach kahun toh, mujhe kabhi andaza nahi tha ki koi itni khamoshi se dil ke itne kareeb aa jayega. Tumhari muskurahat, tumhari baatein, aur tumhara saath—everything feels effortless when I’m with you.
+              </p>
+              <p class="letter-para" style="--para-delay: 0.55s">
+                Jaise is kaali raat mein chamakte hue ‘Sitare’ roshni bhar dete hain, bilkul waise hi tumne meri zindagi ko khoobsurat bana diya hai. This isn’t just a letter; it’s my dil ka izhar—that you mean more to me than words could ever hold, and I want to keep choosing you, every single day.
+              </p>
+              <p class="letter-para letter-signoff" style="--para-delay: 0.75s">
+                Hamesha tumhara.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="refoldLetterBtn"
+              class="letter-refold-btn"
+              title="Fold letter back into envelope"
+            >
+              Fold back
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Scroll Prompt -->
+      <button type="button" id="scrollDownPrompt" class="scroll-prompt" aria-label="Scroll down for Hamari Yaadein">
+        <span class="scroll-prompt__text">Scroll down for Hamari Yaadein</span>
+        <span class="scroll-prompt__arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12l7 7 7-7" />
+          </svg>
+        </span>
+      </button>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: MATTE BLACK 10-PHOTO MEMORY GALLERY
+         ========================================================= -->
+    <section
+      id="page-memories"
+      class="page page--memories"
+      data-page="memories"
+      aria-labelledby="memoriesTitle"
+      tabindex="-1"
+    >
+      <header class="memories-header">
+        <p class="memories-eyebrow">10 Frames of Us</p>
+        <h2 id="memoriesTitle" class="memories-title">Hamari Yaadein</h2>
+        <p class="memories-subtitle">Every moment with you shines like Sitare in the dark.</p>
+      </header>
+
+      <!-- 10-Photo Collage Grid (populated from PHOTOS config in app.js) -->
+      <div id="photoGrid" class="photo-grid" role="list" aria-label="Memory photos"></div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PERSISTENT INSTAGRAM-STYLE DISC + NEO-RETRO PIXEL RADIO
+       ========================================================= -->
+  <aside class="music-dock" aria-label="Music player for Sitare">
+    <!-- Hidden Audio Element (source configured via SONG_URL in app.js) -->
+    <audio id="bgAudio" preload="metadata" loop></audio>
+
+    <!-- Instagram-Style Spinning Disc with Floating Music Notes -->
+    <div class="disc-wrap" aria-hidden="true">
+      <div class="floating-notes">
+        <span class="note note--1">♪</span>
+        <span class="note note--2">♫</span>
+        <span class="note note--3">✦</span>
+      </div>
+      <div id="vinylDisc" class="vinyl-disc">
+        <div class="vinyl-disc__grooves"></div>
+        <div class="vinyl-disc__label">
+          <span class="vinyl-disc__spindle"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neo-Retro Pixelated Radio Control Panel -->
+    <div class="pixel-radio">
+      <div class="pixel-radio__screen">
+        <div class="pixel-radio__track">
+          <span class="pixel-radio__badge">FM</span>
+          <span class="pixel-radio__title">Sitare</span>
+        </div>
+        <!-- Animated Pixel Equalizer -->
+        <div id="pixelEq" class="pixel-eq" aria-hidden="true">
+          <span class="pixel-eq__bar"></span>
+          <span class="pixel-eq__bar"></span>
+          <span class="pixel-eq__bar"></span>
+          <span class="pixel-eq__bar"></span>
+        </div>
+      </div>
+
+      <div class="pixel-radio__controls" role="group" aria-label="Playback controls">
+        <button
+          type="button"
+          id="playBtn"
+          class="pixel-btn pixel-btn--play"
+          aria-pressed="false"
+          aria-label="Play Sitare"
+        >
+          <span class="pixel-btn__led" aria-hidden="true"></span>
+          <span class="pixel-btn__icon" aria-hidden="true">▶</span>
+          <span class="pixel-btn__text">PLAY</span>
+        </button>
+
+        <button
+          type="button"
+          id="pauseBtn"
+          class="pixel-btn pixel-btn--pause is-active"
+          aria-pressed="true"
+          aria-label="Pause Sitare"
+        >
+          <span class="pixel-btn__led" aria-hidden="true"></span>
+          <span class="pixel-btn__icon" aria-hidden="true">❚❚</span>
+          <span class="pixel-btn__text">PAUSE</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL (<dialog closedby="any"> + fallback)
+       ========================================================= -->
+  <dialog
+    id="photoLightbox"
+    class="lightbox"
+    closedby="any"
+    aria-labelledby="lightboxCaption"
+  >
+    <div class="lightbox__frame">
+      <button
+        type="button"
+        id="lightboxClose"
+        class="lightbox__close"
+        aria-label="Close photo viewer"
+      >
+        ✕
+      </button>
+
+      <button
+        type="button"
+        id="lightboxPrev"
+        class="lightbox__nav lightbox__nav--prev"
+        aria-label="Previous photo"
+      >
+        ‹
+      </button>
+
+      <figure class="lightbox__figure">
+        <img id="lightboxImg" class="lightbox__img" src="" alt="" />
+        <video
+          id="lightboxVideo"
+          class="lightbox__img lightbox__video"
+          controls
+          autoplay
+          playsinline
+          loop
+          preload="metadata"
+          hidden
+        ></video>
+        <figcaption class="lightbox__meta">
+          <span id="lightboxCaption" class="lightbox__caption"></span>
+          <span id="lightboxCounter" class="lightbox__counter"></span>
+        </figcaption>
+      </figure>
+
+      <button
+        type="button"
+        id="lightboxNext"
+        class="lightbox__nav lightbox__nav--next"
+        aria-label="Next photo"
+      >
+        ›
+      </button>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
