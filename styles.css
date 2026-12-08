@@ -460,7 +460,7 @@ body {
 
 .letter-paper__inner {
   position: relative;
-  padding: clamp(22px, 4vw, 38px) clamp(20px, 5vw, 44px);
+  padding: clamp(22px, 4vw, 38px) clamp(20px, 5vw, 44px) clamp(32px, 5vw, 46px);
   background: linear-gradient(
     180deg,
     rgba(247, 236, 212, 0.42) 0%,
@@ -785,9 +785,9 @@ body {
    ========================================================================== */
 .music-dock {
   position: fixed;
-  right: 22px;
-  bottom: 20px;
-  z-index: 35;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -803,10 +803,14 @@ body {
 }
 
 @media (max-width: 600px) {
+  .letter-paper {
+    max-height: min(54dvh, 480px);
+  }
+
   .music-dock {
     right: 12px;
     left: 12px;
-    bottom: 12px;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
     justify-content: space-between;
     padding: 8px 12px;
     gap: 10px;
